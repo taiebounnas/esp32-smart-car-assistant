@@ -1,0 +1,21 @@
+menu "Smart car"
+    config CAR_WIFI_SSID
+        string "Wi-Fi name (2.4 GHz)"
+        default "my-hotspot"
+    config CAR_WIFI_PASSWORD
+        string "Wi-Fi password (8 characters or more)"
+        default "change-me-please"
+    config CAR_LATITUDE
+        string "Latitude for outside temperature"
+        default "48.85"
+    config CAR_LONGITUDE
+        string "Longitude for outside temperature"
+        default "2.35"
+    config CAR_DARK_THRESHOLD
+        int "Light sensor value below which it is dark (0-4095)"
+        range 0 3800
+        default 1200
+    config CAR_BUZZER_ACTIVE_LOW
+        bool "Buzzer module sounds when the pin is LOW"
+        default n
+endmenu

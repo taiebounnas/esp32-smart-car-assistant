@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Car ESP32</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f4;--fg:#17212b;--car:#3b4a5a;--off:#c5cdd5}
+@media (prefers-color-scheme:dark){:root{--bg:#121a22;--fg:#e8edf2;--car:#8fa1b3;--off:#2c3a48}}
+body{margin:0;padding:24px;background:var(--bg);color:var(--fg);font:17px system-ui,sans-serif;max-width:420px;margin-inline:auto}
+h1{font-size:1.4rem}
+.radar{text-align:center}
+.bar{height:14px;border-radius:50%/100% 100% 0 0;background:var(--off);margin:8px 60px}
+.rear{transform:rotate(180deg)}
+.car{width:110px;height:170px;margin:8px auto;border:4px solid var(--car);border-radius:36px}
+dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:24px}
+dd{margin:0;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Ma voiture connectée</h1>
+<div class="radar">
+  <div id="fv">Avant : –</div><div class="bar" id="fb"></div>
+  <div class="car"></div>
+  <div class="bar rear" id="rb"></div><div id="rv">Arrière : –</div>
+</div>
+<dl>
+  <dt>Température intérieure</dt><dd id="in">–</dd>
+  <dt>Humidité</dt><dd id="hum">–</dd>
+  <dt>Température extérieure</dt><dd id="out">–</dd>
+  <dt>Mode stationnement</dt><dd id="park">–</dd>
+  <dt>Feux</dt><dd id="lights">–</dd>
+</dl>
+<p id="status" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+const text = (v, unit) => v === null ? "–" : Math.round(v) + " " + unit;
+function side(bar, label, name, cm, park) {
+  $(label).textContent = name + " : " + text(cm, "cm");
+  $(bar).style.background = !park ? "var(--off)" :
+    cm === null || cm > 100 ? "#2e9e5b" : cm > 30 ? "#e3a400" : "#d93636";
+}
+async function update() {
+  try {
+    const d = await (await fetch("/api", {cache: "no-store"})).json();
+    side("fb", "fv", "Avant", d.front, d.park);
+    side("rb", "rv", "Arrière", d.rear, d.park);
+    $("in").textContent = text(d.inside, "°C");
+    $("hum").textContent = text(d.humidity, "%");
+    $("out").textContent = text(d.outside, "°C");
+    $("park").textContent = d.park ? "Activé" : "Désactivé";
+    $("lights").textContent = d.lights ? "Allumés" : "Éteints";
+    $("status").textContent = "";
+  } catch (e) {
+    $("status").textContent = "Connexion perdue. Vérifiez le Wi-Fi.";
+  }
+  setTimeout(update, 1000);
+}
+update();
+</script>
+</body>
+</html>
