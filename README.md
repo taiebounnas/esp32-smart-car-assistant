@@ -85,12 +85,6 @@ cd test
 gcc -I../main test_logic.c ../main/logic.c -o test_logic && ./test_logic
 ```
 
-## Limites
-
-- Les HC-SR04 détectent mal les surfaces souples ou inclinées. Un capteur débranché ne déclenche aucune alerte.
-- La page web n’a pas de mot de passe : utiliser un réseau privé.
-- Le DHT11 est peu précis (environ ± 2 °C).
-
 ## État du projet
 
 Code compilé avec ESP-IDF v5.3.2. Tests sur le matériel : à faire.
