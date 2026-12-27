@@ -94,3 +94,7 @@ gcc -I../main test_logic.c ../main/logic.c -o test_logic && ./test_logic
 ## État du projet
 
 Code compilé avec ESP-IDF v5.3.2. Tests sur le matériel : à faire.
+
+## Schéma de câblage
+
+![Schéma de câblage](schema.png)
